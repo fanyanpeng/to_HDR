@@ -1,21 +1,27 @@
 # Lumora HDR
 
-涓€涓浂渚濊禆銆佹祻瑙堝櫒鏈湴杩愯鐨?SDR 鐓х墖 HDR 閲嶅缓宸ュ叿銆?
-## 鑳藉仛浠€涔?
-- 瀵煎叆娴忚鍣ㄥ彲瑙ｇ爜鐨?JPG銆丳NG銆乄ebP銆丄VIF 绛夌収鐗囷紱
-- 鐢熸垚浜害鎰熺煡鐨勫鏁板鐩婂浘锛屾墿灞曢珮鍏夊苟淇濇姢涓棿璋冿紱
-- 瀵煎嚭鍙Щ妞嶇殑鑷€傚簲 HDR ZIP 鍖咃細鍏朵腑鐨勫師濮?SDR 鏂囦欢浠ュ師瀛楄妭淇濆瓨锛?- 瀵煎嚭绾挎€?`Radiance .hdr`锛圧GBE锛夊拰 `OpenEXR .exr`锛?2-bit float锛夌敤浜庝笓涓?HDR 宸ヤ綔娴侊紱
-- 涓嶄笂浼犵敤鎴峰浘鐗囷紝涔熶笉闇€瑕佽处鍙枫€?
-## 閲嶈璇存槑
+一个零依赖、浏览器本地运行的 SDR 照片 HDR 重建工具。
 
-涓€寮?SDR 鐓х墖涓嶅惈鐩告満鍦ㄦ媿鎽勬椂鎴柇鐨勭湡瀹炲満鏅寒搴︽暟鎹紝鍥犳涓嶅彲鑳芥棤鎹熸仮澶嶆湭璁板綍鐨?HDR 缁嗚妭銆侺umora 鐨勨€滄棤鎹熲€濇壙璇烘寚鐨勬槸锛氳嚜閫傚簲 HDR ZIP 涓殑 SDR 鍩哄簳涓烘簮鏂囦欢鍘熷瓧鑺傦紝浠讳綍 SDR 璁惧閮藉彲缁х画鏄剧ず瀹屽叏鐩稿悓鐨勫師鍥撅紱HDR 灞傚垯鏄彲璋冦€佸彲瀵煎嚭鐨勯珮鍏夐噸寤烘暟鎹€?
-## 鏈湴杩愯
+## 能做什么
+
+- 导入浏览器可解码的 JPG、PNG、WebP、AVIF 等照片；
+- 生成亮度感知的对数增益图，扩展高光并保护中间调；
+- 导出可移植的自适应 HDR ZIP 包：其中的原始 SDR 文件以原字节保存；
+- 导出线性 `Radiance .hdr`（RGBE）和 `OpenEXR .exr`（32-bit float）用于专业 HDR 工作流；
+- 不上传用户图片，也不需要账号。
+
+## 重要说明
+
+一张 SDR 照片不含相机在拍摄时截断的真实场景亮度数据，因此不可能无损恢复未记录的 HDR 细节。Lumora 的“无损”承诺指的是：自适应 HDR ZIP 中的 SDR 基底为源文件原字节，任何 SDR 设备都可继续显示完全相同的原图；HDR 层则是可调、可导出的高光重建数据。
+
+## 本地运行
 
 ```bash
 npm run dev
 ```
 
-璁块棶 <http://127.0.0.1:4173>銆傜敓浜ф瀯寤轰娇鐢?`npm run build`锛屼骇鐗╀綅浜?`dist/`銆?
-## 閮ㄧ讲
+访问 <http://127.0.0.1:4173>。生产构建使用 `npm run build`，产物位于 `dist/`。
 
-鎺ㄩ€佽嚦 `master` 鍚庯紝GitHub Actions 浼氭瀯寤哄苟閮ㄧ讲鍒?GitHub Pages銆傞娆￠儴缃插悗璇峰湪浠撳簱 **Settings 鈫?Pages** 涓皢 Source 璁句负 **GitHub Actions**銆?
+## 部署
+
+推送至 `main` 后，GitHub Actions 会构建并部署到 GitHub Pages。部署前会执行 `npm run verify`，覆盖 Radiance HDR、OpenEXR 编码和构建产物的结构校验。首次部署后请在仓库 **Settings → Pages** 中将 Source 设为 **GitHub Actions**。
