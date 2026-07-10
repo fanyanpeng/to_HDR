@@ -109,7 +109,7 @@ async function verifyBuild() {
   const app = await readFile(join(root, "dist", "app.js"), "utf8");
   const workflow = await readFile(join(root, ".github", "workflows", "deploy-pages.yml"), "utf8");
   assert.match(html, /app\.js/); assert.match(app, /hdr-codec\.js/);
-  assert.match(workflow, /actions\/configure-pages@v5/); assert.match(workflow, /actions\/deploy-pages@v4/); assert.match(workflow, /npm run verify/);
+  assert.match(workflow, /actions\/configure-pages@v5/); assert.match(workflow, /enablement: true/); assert.match(workflow, /actions\/deploy-pages@v4/); assert.match(workflow, /npm run verify/);
   assert.ok((await stat(join(root, "dist", "public", "og.png"))).size > 1000, "social preview must be present in the deploy artifact");
 }
 
