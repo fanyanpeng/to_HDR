@@ -3,11 +3,11 @@
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from "react";
 
 type Adjustments = { exposure:number; contrast:number; highlights:number; shadows:number; whites:number; blacks:number; clarity:number; vibrance:number; saturation:number; warmth:number };
-const initial: Adjustments = { exposure:.35, contrast:12, highlights:-28, shadows:32, whites:18, blacks:-14, clarity:16, vibrance:22, saturation:4, warmth:3 };
+const initial: Adjustments = { exposure:.35, contrast:12, highlights:-28, shadows:32, whites:18, blacks:-14, clarity:16, vibrance:8, saturation:0, warmth:2 };
 const presets: {name:string; note:string; values:Adjustments}[] = [
   {name:"自然",note:"均衡耐看",values:initial},
-  {name:"明亮",note:"通透人像",values:{...initial,exposure:.55,shadows:42,highlights:-36,vibrance:16,clarity:8}},
-  {name:"质感",note:"层次鲜明",values:{...initial,contrast:22,blacks:-22,clarity:30,vibrance:28}},
+  {name:"明亮",note:"通透人像",values:{...initial,exposure:.55,shadows:42,highlights:-36,vibrance:5,clarity:8}},
+  {name:"质感",note:"层次鲜明",values:{...initial,contrast:22,blacks:-22,clarity:30,vibrance:12,saturation:0}},
 ];
 const resolutionOptions=[100,75,50,25];
 const recommendResolution=(width:number,height:number)=>{const pixels=width*height;if(pixels<=12_000_000)return 100;return resolutionOptions.reduce((best,current)=>Math.abs(pixels*Math.pow(current/100,2)-12_000_000)<Math.abs(pixels*Math.pow(best/100,2)-12_000_000)?current:best,100)};
